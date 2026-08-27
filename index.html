@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Raksha Bandhan 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Pacifico&display=swap');
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow:hidden; color:#fff;
+  font-family:"Baloo 2",sans-serif;
+  background:radial-gradient(circle at 50% 15%,#3b123e 0,#17091e 42%,#07050b 100%);
+}
+.stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.app{height:100vh;max-width:520px;margin:auto;padding:30px 22px 24px;display:flex;flex-direction:column;position:relative}
+.brand{font-size:13px;opacity:.65;text-align:right}
+h1{font-family:Pacifico,cursive;font-size:38px;line-height:1.1;text-align:center;color:#ff62c8;text-shadow:0 0 22px #ff1493;margin:22px 0 8px}
+.subtitle{text-align:center;font-size:18px;color:#ffd7f2;margin-bottom:22px}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
+.icon{font-size:62px;filter:drop-shadow(0 0 18px #ffb3ed);margin-bottom:14px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.title{font-family:Pacifico,cursive;font-size:29px;margin:4px 0 12px}
+.text{font-size:19px;line-height:1.45;max-width:420px;color:#ffe9f8}
+.dots{display:flex;justify-content:center;gap:9px;margin:18px 0}
+.dot{width:11px;height:11px;border-radius:50%;background:#542048;box-shadow:0 0 8px #ff299f}
+.dot.active{background:#ff4caf;transform:scale(1.25)}
+button{
+  border:0;color:#fff;font:700 18px "Baloo 2",sans-serif;
+  padding:13px 28px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(90deg,#ff168b,#9c2bff);
+  box-shadow:0 0 24px rgba(255,34,157,.55);
+  transition:.2s;align-self:center
+}
+button:hover{transform:translateY(-2px) scale(1.02)}
+.final{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.final h2{font-family:Pacifico,cursive;color:#ff62c8;font-size:40px;text-shadow:0 0 20px #ff1493}
+.rakhi{font-size:90px;animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.small{opacity:.6;font-size:14px;margin-top:16px}
+.heart{position:absolute;font-size:20px;animation:rise 5s linear forwards;opacity:.8}
+@keyframes rise{from{transform:translateY(20px) scale(.7);opacity:0}15%{opacity:.8}to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="hearts" id="hearts"></div>
+
+<main class="app">
+  <div class="brand">A little surprise for you 💌</div>
+  <section id="memoryView">
+    <h1>Our Memory Lane</h1>
+    <div class="subtitle">A special surprise from <b>Geet (Guti Da)</b> ✨</div>
+    <div class="card">
+      <div class="icon" id="icon">🛡️</div>
+      <div class="title" id="title">My Protector</div>
+      <div class="text" id="text">Thank you for always standing beside me, protecting me and teaching me to be brave.</div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <button id="next">Next Memory →</button>
+  </section>
+
+  <section class="final" id="finalView">
+    <div class="rakhi">🪷</div>
+    <h2>Happy Raksha Bandhan! ❤️</h2>
+    <p class="text">No matter how much we fight, you will always be one of the most special people in my life.</p>
+    <p class="text">Thank you for every laugh, every memory and every little moment. 🥹💖</p>
+    <div class="small">With lots of love from <b>Geet (Guti Da)</b> ✨</div>
+  </section>
+</main>
+
+<script>
+const memories=[
+ {icon:"🛡️",title:"My Protector",text:"Thank you for always standing beside me, protecting me and teaching me to be brave."},
+ {icon:"😂",title:"Our Crazy Moments",text:"From silly fights to laughing over the smallest things — these are the memories I never want to lose."},
+ {icon:"🤝",title:"Always There",text:"Whenever I need someone, I know I can count on you. That's something I will always be grateful for."},
+ {icon:"🍫",title:"Our Little Fights",text:"We may argue over stupid things, but somehow we always end up laughing again. That's our bond."},
+ {icon:"💖",title:"Forever My Sibling",text:"Whatever happens, you will always have a special place in my heart. Happy Raksha Bandhan!"}
+];
+let i=0;
+const icon=document.getElementById("icon"),title=document.getElementById("title"),text=document.getElementById("text");
+const dots=document.getElementById("dots"),next=document.getElementById("next");
+function render(){
+ icon.textContent=memories[i].icon; title.textContent=memories[i].title; text.textContent=memories[i].text;
+ dots.innerHTML=memories.map((_,n)=>`<span class="dot ${n===i?'active':''}"></span>`).join("");
+ next.textContent=i===memories.length-1?"Open Final Message →":"Next Memory →";
+}
+next.onclick=()=>{
+ if(i<memories.length-1){i++;render();burst();}
+ else{document.getElementById("memoryView").style.display="none";document.getElementById("finalView").style.display="flex";burst(true);}
+};
+function burst(big=false){
+ for(let n=0;n<(big?45:15);n++){
+   const h=document.createElement("span");h.className="heart";h.textContent=["💖","💕","✨","🌸","💗"][Math.floor(Math.random()*5)];
+   h.style.left=Math.random()*100+"vw";h.style.bottom="-30px";h.style.animationDuration=(3+Math.random()*3)+"s";
+   document.getElementById("hearts").appendChild(h);setTimeout(()=>h.remove(),6500);
+ }
+}
+for(let n=0;n<80;n++){const s=document.createElement("span");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*2+"s";document.getElementById("stars").appendChild(s)}
+render(); setInterval(()=>burst(false),3500);
+</script>
+</body>
+</html>
